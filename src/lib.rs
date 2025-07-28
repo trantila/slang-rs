@@ -230,14 +230,14 @@ impl CompilerOptionName {
         Self(sys::slang_CompilerOptionName_ValidateUniformity as _);
     pub const ALLOW_GLSL: Self = Self(sys::slang_CompilerOptionName_AllowGLSL as _);
     pub const ARCHIVE_TYPE: Self = Self(sys::slang_CompilerOptionName_ArchiveType as _);
-    pub const COMPILE_STD_LIB: Self = Self(sys::slang_CompilerOptionName_CompileStdLib as _);
+    pub const COMPILE_CORE_MODULE: Self = Self(sys::slang_CompilerOptionName_CompileCoreModule as _);
     pub const DOC: Self = Self(sys::slang_CompilerOptionName_Doc as _);
     pub const IR_COMPRESSION: Self = Self(sys::slang_CompilerOptionName_IrCompression as _);
-    pub const LOAD_STD_LIB: Self = Self(sys::slang_CompilerOptionName_LoadStdLib as _);
+    pub const LOAD_CORE_MODULE: Self = Self(sys::slang_CompilerOptionName_LoadCoreModule as _);
     pub const REFERENCE_MODULE: Self = Self(sys::slang_CompilerOptionName_ReferenceModule as _);
-    pub const SAVE_STD_LIB: Self = Self(sys::slang_CompilerOptionName_SaveStdLib as _);
-    pub const SAVE_STD_LIB_BIN_SOURCE: Self =
-        Self(sys::slang_CompilerOptionName_SaveStdLibBinSource as _);
+    pub const SAVE_CORE_MODULE: Self = Self(sys::slang_CompilerOptionName_SaveCoreModule as _);
+    pub const SAVE_CORE_MODULE_BIN_SOURCE: Self =
+        Self(sys::slang_CompilerOptionName_SaveCoreModuleBinSource as _);
     pub const TRACK_LIVENESS: Self = Self(sys::slang_CompilerOptionName_TrackLiveness as _);
     pub const LOOP_INVERSION: Self = Self(sys::slang_CompilerOptionName_LoopInversion as _);
     pub const PARAMETER_BLOCKS_USE_REGISTER_SPACES: Self =
@@ -1089,10 +1089,10 @@ impl GlobalSession {
     }
 
     #[inline]
-    pub fn new_without_stdlib() -> utils::Result<Self> {
+    pub fn new_without_core_module() -> utils::Result<Self> {
         let mut session = ptr::null_mut();
         utils::result_from_ffi(unsafe {
-            sys::slang_createGlobalSessionWithoutStdLib(sys::SLANG_API_VERSION as _, &mut session)
+            sys::slang_createGlobalSessionWithoutCoreModule(sys::SLANG_API_VERSION as _, &mut session)
         })?;
 
         Ok(Self(session))
