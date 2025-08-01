@@ -1107,6 +1107,11 @@ impl GlobalSession {
             desc.file_system = file_system as *mut _ as *mut _;
         }
 
+        let search_path = CString::new("shaders").unwrap();
+        let search_path_ptr = search_path.as_ptr();
+        desc.search_paths = &search_path_ptr;
+        desc.search_path_count = 1;
+
         let mut session = ptr::null_mut();
         utils::result_from_ffi(unsafe {
             vtable_call!(
