@@ -6,7 +6,7 @@ pub use interface::*;
 
 mod interface;
 
-include!("../gen/bindings.rs");
+include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
 
 interface!(slang_ProgramLayout, [0xc140b5fd, 0x0c78, 0x452e, {0xba, 0x7c, 0x1a, 0x1e, 0x70, 0xc7, 0xf7, 0x1c}], {
 

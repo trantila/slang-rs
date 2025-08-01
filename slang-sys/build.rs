@@ -1,9 +1,8 @@
-use std::fs;
-use bindgen::Formatter;
+use std::{env, path::PathBuf};
 
-fn generate_bindings() {
-    fs::create_dir_all("gen").unwrap();
+use bindgen::{Bindings, Formatter};
 
+fn generate_bindings() -> Bindings {
     bindgen::Builder::default()
         .header("vendor/slang/include/slang.h")
         .clang_arg("-I./vendor/slang")
@@ -25,12 +24,16 @@ fn generate_bindings() {
         .formatter(Formatter::Rustfmt)
         .generate()
         .expect("Failed to generate bindings")
-        .write_to_file("gen/bindings.rs")
-        .expect("Failed to write bindings to file");
 }
 
 fn main() {
-    generate_bindings();
+    {
+        let out_path = PathBuf::from(env::var("OUT_DIR").unwrap());
+        let bindings = generate_bindings();
+        bindings
+            .write_to_file(out_path.join("bindings.rs"))
+            .expect("Failed to write bindings to file");
+    }
 
     #[cfg(feature = "static")]
     {
@@ -60,6 +63,4 @@ fn main() {
         #[cfg(target_os = "macos")]
         println!("cargo:rustc-link-lib=dylib=slang");
     }
-
-
 }
