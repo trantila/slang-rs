@@ -55,7 +55,7 @@ fn main() {
             println!("cargo:rustc-link-search=native={}", slang_dir.join("bin").display());
             println!("cargo:rustc-link-search=native={}", slang_dir.join("lib").display());
 
-            println!("cargo:rustc-link-lib=static=slang");
+            println!("cargo:rustc-link-lib=dylib=slang");
         }
         #[cfg(target_os = "linux")]
         println!("cargo:rustc-link-lib=slang");
